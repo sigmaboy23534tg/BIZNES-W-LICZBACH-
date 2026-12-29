@@ -39,13 +39,47 @@
                 <a href="#oferta" class="text-slate-400 hover:text-emerald-400 transition-colors">Cennik</a>
                 <a href="#o-mnie" class="text-slate-400 hover:text-emerald-400 transition-colors">O mnie</a>
             </nav>
-
+<button type="button" onclick="toggleMobileMenu()" aria-label="Otwórz menu"
+                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-emerald-500/50 hover:text-emerald-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
             <a href="#kontakt-darmowy" class="hidden sm:inline-flex px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 font-semibold text-xs transition">
                 Próbna Analiza 0 zł
             </a>
         </div>
     </header>
+<!-- WYSUWANY PANEL MOBILNY (DRAWER) -->
+    <div id="mobileDrawerBackdrop" onclick="toggleMobileMenu()"
+        class="fixed inset-0 z-[60] hidden bg-slate-950/75 backdrop-blur-sm lg:hidden"></div>
 
+    <aside id="mobileDrawer" aria-label="Nawigacja mobilna"
+        class="fixed top-0 right-0 z-[70] h-full w-72 max-w-[85vw] bg-[#0b0f19] border-l border-slate-800 p-6 flex flex-col justify-between translate-x-full transition-transform duration-300 lg:hidden">
+        <div>
+            <div class="flex items-center justify-between pb-5 border-b border-slate-800">
+                <span class="font-extrabold text-sm tracking-tight text-white uppercase">Nawigacja</span>
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Zamknij menu"
+                    class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+
+            <nav class="mt-6 flex flex-col space-y-2 text-sm font-medium">
+                <a href="#zakres" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-emerald-400 transition">Zakres Analiz</a>
+                <a href="#case-study" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-emerald-400 transition">Przykładowe Raporty PDF</a>
+                <a href="kalkulator.html" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 font-semibold transition">Kalkulator</a>
+                <a href="#jak-dzialam" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-emerald-400 transition">Proces</a>
+                <a href="#oferta" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-emerald-400 transition">Cennik</a>
+                <a href="#o-mnie" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-emerald-400 transition">O mnie</a>
+            </nav>
+        </div>
+
+        <a href="#kontakt-darmowy" onclick="toggleMobileMenu()"
+            class="w-full text-center py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
+            Próbna Analiza 0 zł
+        </a>
+    </aside>
     <main class="flex-grow">
         <!-- HERO SECTION -->
         <section class="relative py-16 sm:py-24 border-b border-slate-800/60 overflow-hidden">
@@ -680,5 +714,32 @@
             if (e.key === 'Escape') closePdfModal();
         });
     </script>
+    <script>
+    function toggleMobileMenu() {
+        const drawer = document.getElementById('mobileDrawer');
+        const backdrop = document.getElementById('mobileDrawerBackdrop');
+        if (!drawer || !backdrop) return;
+
+        const isClosed = drawer.classList.contains('translate-x-full') || drawer.classList.contains('-translate-x-full');
+        if (isClosed) {
+            backdrop.classList.remove('hidden');
+            drawer.classList.remove('translate-x-full', '-translate-x-full');
+            document.body.style.overflow = 'hidden';
+        } else {
+            drawer.classList.add('translate-x-full');
+            backdrop.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            const drawer = document.getElementById('mobileDrawer');
+            if (drawer && !drawer.classList.contains('translate-x-full') && !drawer.classList.contains('-translate-x-full')) {
+                toggleMobileMenu();
+            }
+        }
+    });
+</script>
 </body>
 </html>
