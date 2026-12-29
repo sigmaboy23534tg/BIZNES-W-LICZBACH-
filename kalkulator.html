@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szybki Kalkulator Wycieków Gotówki | BIZNES W LICZBACH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 min-h-screen flex flex-col antialiased">
+
+    <!-- NAGŁÓWEK -->
+    <header class="sticky top-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <img src="logo.png" alt="Logo Biznes w Liczbach" onerror="this.style.display='none'" class="h-10 w-auto object-contain rounded-md">
+                <div class="flex flex-col justify-center">
+                    <span class="font-extrabold tracking-tight text-sm sm:text-base text-white uppercase leading-none">
+                        BIZNES W LICZBACH
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] text-emerald-400 font-semibold tracking-widest uppercase mt-1">
+                        Analityka & Controlling MŚP
+                    </span>
+                </div>
+            </a>
+            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[11px] font-semibold uppercase tracking-wider">
+                Wersja Demo • Szybka Symulacja
+            </span>
+        </div>
+    </header>
+
+    <!-- TREŚĆ GŁÓWNA -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+        <!-- HERO -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <div class="inline-flex items-center px-3 py-1 mb-4 rounded-full border border-slate-700 bg-slate-900 text-slate-300 text-[11px] font-semibold uppercase tracking-wider">
+                Automat liczy założenia • Człowiek sprawdza dokumenty
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
+                Szybki Kalkulator <span class="text-emerald-400">Wycieków Gotówki</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                Wpisz podstawowe założenia i sprawdź w kilka sekund, czy dopłacasz do zmiany, leasingu lub wyjazdów. To prosta matematyka — prawdziwe przyczyny znajdziesz w swoich fakturach i wyciągach.
+            </p>
+        </div>
+
+        <!-- ZAKŁADKI (PRZEŁĄCZNIK) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 bg-slate-900/70 p-2 rounded-2xl border border-slate-800">
+            <button onclick="switchTab('grafiki')" id="btn-grafiki"
+                class="tab-btn py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20">
+                1. Puste Godziny (Grafiki)
+            </button>
+            <button onclick="switchTab('bep')" id="btn-bep"
+                class="tab-btn py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800">
+                2. BEP Inwestycji / Leasingu
+            </button>
+            <button onclick="switchTab('b2b')" id="btn-b2b"
+                class="tab-btn py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800">
+                3. Marża z Dojazdem (B2B)
+            </button>
+        </div>
+
+        <!-- PANEL 1: PUSTE GODZINY (GRAFIKI) -->
+        <section id="tab-grafiki" class="tab-panel grid md:grid-cols-2 gap-6">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h2 class="text-lg font-bold text-white mb-2">Parametry słabszej zmiany</h2>
+                <p class="text-xs text-slate-400 mb-4">Np. 2 pracowników w sklepie lub punkcie usługowym w godz. 6:00–10:00.</p>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Średni utarg na tej zmianie (zł)</label>
+                    <input type="number" id="g-utarg" value="420" min="0" step="10" oninput="calcGrafiki()"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Średnia marża brutto (%)</label>
+                    <input type="number" id="g-marza" value="35" min="1" max="100" step="1" oninput="calcGrafiki()"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Liczba osób</label>
+                        <input type="number" id="g-osoby" value="2" min="1" step="1" oninput="calcGrafiki()"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Koszt 1 os. na zmianie (zł)</label>
+                        <input type="number" id="g-koszt" value="270" min="0" step="10" oninput="calcGrafiki()"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Liczba takich zmian w miesiącu</label>
+                    <input type="number" id="g-dni" value="22" min="1" max="31" step="1" oninput="calcGrafiki()"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-white mb-6">Wynik symulacji</h2>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <span class="text-[11px] text-slate-400 uppercase font-semibold block">Marża ze zmiany</span>
+                            <span id="g-res-marza" class="text-xl font-extrabold text-emerald-400 mt-1 block">0 zł</span>
+                        </div>
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <span class="text-[11px] text-slate-400 uppercase font-semibold block">Koszt obsady</span>
+                            <span id="g-res-koszt" class="text-xl font-extrabold text-white mt-1 block">0 zł</span>
+                        </div>
+                    </div>
+
+                    <!-- Prosty wykres słupkowy -->
+                    <div class="space-y-3 mb-6">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-400">Marża wypracowana</span>
+                                <span id="g-bar-marza-txt" class="text-emerald-400 font-bold">0 zł</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-3">
+                                <div id="g-bar-marza" class="bg-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-400">Koszt pracowników</span>
+                                <span id="g-bar-koszt-txt" class="text-rose-400 font-bold">0 zł</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-3">
+                                <div id="g-bar-koszt" class="bg-rose-500 h-3 rounded-full transition-all duration-300" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-5 space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-400">Wynik na 1 zmianie:</span>
+                        <span id="g-res-dzien" class="font-bold">0 zł</span>
+                    </div>
+                    <div class="flex justify-between items-center text-base">
+                        <span class="text-slate-300 font-medium">Wynik miesięcznie:</span>
+                        <span id="g-res-mies" class="text-2xl font-extrabold">0 zł</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-400">W skali roku (12 mies.):</span>
+                        <span id="g-res-rok" class="font-bold">0 zł</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 2: BEP INWESTYCJI / LEASINGU -->
+        <section id="tab-bep" class="tab-panel hidden grid md:grid-cols-2 gap-6">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h2 class="text-lg font-bold text-white mb-2">Koszty nowej inwestycji</h2>
+                <p class="text-xs text-slate-400 mb-4">Sprawdź, ile dodatkowo musisz sprzedać, żeby rata i koszty wyszły na zero.</p>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Miesięczna rata leasingu / kredytu (zł)</label>
+                    <input type="number" id="b-rata" value="3200" min="0" step="100" oninput="calcBep()"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Dodatkowe koszty stałe m/m (paliwo, OC/AC, serwis — zł)</label>
+                    <input type="number" id="b-koszty" value="1200" min="0" step="100" oninput="calcBep()"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Twoja średnia marża handlowa/usługowa (%)</label>
+                    <input type="number" id="b-marza" value="32" min="1" max="100" step="1" oninput="calcBep()"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Średnia wartość 1 zlecenia / koszyka (zł)</label>
+                    <input type="number" id="b-koszyk" value="850" min="1" step="50" oninput="calcBep()"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-white mb-6">Próg rentowności (BEP)</h2>
+                    <div class="space-y-4">
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <span class="text-[11px] text-slate-400 uppercase font-semibold block">Łączny koszt stały inwestycji m/m</span>
+                            <span id="b-res-staly" class="text-2xl font-extrabold text-white mt-1 block">0 zł</span>
+                        </div>
+                        <div class="bg-emerald-500/10 p-5 rounded-xl border border-emerald-500/40">
+                            <span class="text-[11px] text-emerald-400 uppercase font-semibold block">Wymagany dodatkowy przychód m/m</span>
+                            <span id="b-res-bep" class="text-3xl font-extrabold text-emerald-400 mt-1 block">0 zł</span>
+                        </div>
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <span class="text-[11px] text-slate-400 uppercase font-semibold block">Wymagana liczba dodatkowych zleceń m/m</span>
+                            <span id="b-res-szt" class="text-2xl font-extrabold text-white mt-1 block">0 szt.</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-6 leading-relaxed">
+                    Uwaga: Kalkulator nie uwzględnia <strong class="text-slate-200">stress-testu (-20% obrotu)</strong> ani opóźnień w płatnościach (Cash Flow) w słabszych sezonowo miesiącach.
+                </p>
+            </div>
+        </section>
+
+        <!-- PANEL 3: MARŻA Z DOJAZDEM (B2B) -->
+        <section id="tab-b2b" class="tab-panel hidden grid md:grid-cols-2 gap-6">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h2 class="text-lg font-bold text-white mb-2">Parametry zlecenia w terenie</h2>
+                <p class="text-xs text-slate-400 mb-4">Sprawdź, czy po odliczeniu paliwa, czasu i ekipy realnie zarabiasz.</p>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Cena zlecenia netto (zł)</label>
+                        <input type="number" id="m-cena" value="950" min="0" step="50" oninput="calcB2b()"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Materiały / towar (zł)</label>
+                        <input type="number" id="m-mat" value="220" min="0" step="10" oninput="calcB2b()"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Dystans w obie strony (km)</label>
+                        <input type="number" id="m-km" value="90" min="0" step="5" oninput="calcB2b()"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Koszt auta (zł/km)</label>
+                        <input type="number" id="m-stawka-km" value="1.4" min="0" step="0.1" oninput="calcB2b()"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Czas z dojazdem (h)</label>
+                        <input type="number" id="m-godz" value="5" min="0.5" step="0.5" oninput="calcB2b()"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Koszt ekipy (zł/h)</label>
+                        <input type="number" id="m-stawka-h" value="130" min="0" step="10" oninput="calcB2b()"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-white mb-6">Realny wynik zlecenia</h2>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <span class="text-[11px] text-slate-400 uppercase font-semibold block">Koszt dojazdu</span>
+                            <span id="m-res-dojazd" class="text-xl font-extrabold text-white mt-1 block">0 zł</span>
+                        </div>
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <span class="text-[11px] text-slate-400 uppercase font-semibold block">Koszt pracy ekipy</span>
+                            <span id="m-res-praca" class="text-xl font-extrabold text-white mt-1 block">0 zł</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-5 space-y-2">
+                    <div class="flex justify-between items-center text-base">
+                        <span class="text-slate-300 font-medium">Realny zysk ze zlecenia:</span>
+                        <span id="m-res-zysk" class="text-2xl font-extrabold">0 zł</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-400">Realna marża %:</span>
+                        <span id="m-res-marza" class="font-bold">0%</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-400">Zysk na czysto za 1h pracy:</span>
+                        <span id="m-res-h" class="font-bold">0 zł/h</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAŁY KOMUNIKAT: AUTOMAT VS CZŁOWIEK -->
+        <section class="mt-8 bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 sm:p-8 shadow-[0_0_30px_rgba(16,185,129,0.08)]">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-2">
+                        Granica automatu — tu kończy się kalkulator
+                    </span>
+                    <h3 class="text-xl font-bold text-white mb-2">AI i kalkulator policzą wzór. Nie sprawdzą Twoich dokumentów.</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        To narzędzie pokazuje tylko prostą symulację na wpisanych przez Ciebie założeniach. Automat nie sprawdzi Twoich faktur zakupowych, cichych podwyżek u dostawców, martwego towaru na magazynie ani realnych kosztów ukrytych w wyciągach bankowych. Tym zajmuję się już ja — na prawdziwych liczbach Twojej firmy.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-3 min-w-[240px]">
+                    <a href="https://bizneswliczbach.pl/#kontakt-darmowy"
+                        class="w-full text-center py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
+                        Analiza Próbna (0 zł • NDA)
+                    </a>
+                    <a href="https://bizneswliczbach.pl/#oferta"
+                        class="w-full text-center py-3 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition">
+                        Zobacz pełną ofertę
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- STOPKA -->
+    <footer class="border-t border-slate-800 bg-[#070b12] py-6 text-center text-slate-500 text-xs">
+        © 2026 BIZNES W LICZBACH – Bartosz Zarębski • Analityka Finansowa & Controlling MŚP.
+    </footer>
+
+    <!-- LOGIKA JS -->
+    <script>
+        const fmt = (n) => new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0 }).format(Math.round(n)) + ' zł';
+
+        function switchTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('tab-' + name).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = 'tab-btn py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800';
+            });
+            const active = document.getElementById('btn-' + name);
+            active.className = 'tab-btn py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20';
+        }
+
+        function setColored(el, value, text) {
+            el.textContent = text;
+            el.classList.remove('text-emerald-400', 'text-rose-400');
+            el.classList.add(value >= 0 ? 'text-emerald-400' : 'text-rose-400');
+        }
+
+        function calcGrafiki() {
+            const utarg = +document.getElementById('g-utarg').value || 0;
+            const marzaPct = (+document.getElementById('g-marza').value || 0) / 100;
+            const osoby = +document.getElementById('g-osoby').value || 0;
+            const kosztOs = +document.getElementById('g-koszt').value || 0;
+            const dni = +document.getElementById('g-dni').value || 0;
+
+            const marzaKw = utarg * marzaPct;
+            const kosztKw = osoby * kosztOs;
+            const wynikDzien = marzaKw - kosztKw;
+            const wynikMies = wynikDzien * dni;
+            const wynikRok = wynikMies * 12;
+
+            document.getElementById('g-res-marza').textContent = fmt(marzaKw);
+            document.getElementById('g-res-koszt').textContent = fmt(kosztKw);
+            document.getElementById('g-bar-marza-txt').textContent = fmt(marzaKw);
+            document.getElementById('g-bar-koszt-txt').textContent = fmt(kosztKw);
+
+            const maxVal = Math.max(marzaKw, kosztKw, 1);
+            document.getElementById('g-bar-marza').style.width = (marzaKw / maxVal * 100) + '%';
+            document.getElementById('g-bar-koszt').style.width = (kosztKw / maxVal * 100) + '%';
+
+            setColored(document.getElementById('g-res-dzien'), wynikDzien, (wynikDzien > 0 ? '+' : '') + fmt(wynikDzien));
+            setColored(document.getElementById('g-res-mies'), wynikMies, (wynikMies > 0 ? '+' : '') + fmt(wynikMies));
+            setColored(document.getElementById('g-res-rok'), wynikRok, (wynikRok > 0 ? '+' : '') + fmt(wynikRok));
+        }
+
+        function calcBep() {
+            const rata = +document.getElementById('b-rata').value || 0;
+            const koszty = +document.getElementById('b-koszty').value || 0;
+            const marzaPct = Math.max((+document.getElementById('b-marza').value || 1) / 100, 0.01);
+            const koszyk = Math.max(+document.getElementById('b-koszyk').value || 1, 1);
+
+            const staly = rata + koszty;
+            const bep = staly / marzaPct;
+            const szt = Math.ceil(bep / koszyk);
+
+            document.getElementById('b-res-staly').textContent = fmt(staly);
+            document.getElementById('b-res-bep').textContent = fmt(bep);
+            document.getElementById('b-res-szt').textContent = szt + ' szt.';
+        }
+
+        function calcB2b() {
+            const cena = +document.getElementById('m-cena').value || 0;
+            const mat = +document.getElementById('m-mat').value || 0;
+            const km = +document.getElementById('m-km').value || 0;
+            const stawkaKm = +document.getElementById('m-stawka-km').value || 0;
+            const godz = Math.max(+document.getElementById('m-godz').value || 0.5, 0.5);
+            const stawkaH = +document.getElementById('m-stawka-h').value || 0;
+
+            const dojazd = km * stawkaKm;
+            const praca = godz * stawkaH;
+            const zysk = cena - mat - dojazd - praca;
+            const marzaPct = cena > 0 ? (zysk / cena * 100) : 0;
+            const zyskH = zysk / godz;
+
+            document.getElementById('m-res-dojazd').textContent = fmt(dojazd);
+            document.getElementById('m-res-praca').textContent = fmt(praca);
+
+            setColored(document.getElementById('m-res-zysk'), zysk, (zysk > 0 ? '+' : '') + fmt(zysk));
+            setColored(document.getElementById('m-res-marza'), marzaPct, marzaPct.toFixed(1).replace('.', ',') + '%');
+            setColored(document.getElementById('m-res-h'), zyskH, (zyskH > 0 ? '+' : '') + fmt(zyskH) + '/h');
+        }
+
+        calcGrafiki();
+        calcBep();
+        calcB2b();
+    </script>
+</body>
+</html>

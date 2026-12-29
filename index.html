@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIZNES W LICZBACH – Analityka Finansowa, Wywiad KRS & Controlling MŚP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .pdf-scroll::-webkit-scrollbar { width: 8px; }
+        .pdf-scroll::-webkit-scrollbar-track { background: #0f172a; }
+        .pdf-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .pdf-scroll::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 min-h-screen flex flex-col antialiased">
+
+    <!-- NAWIGACJA / HEADER -->
+    <header class="sticky top-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <img src="logo.png" alt="Logo Biznes w Liczbach" class="h-10 sm:h-12 w-auto object-contain group-hover:opacity-80 transition rounded-md" onerror="this.style.display='none'">
+                <div class="flex flex-col justify-center">
+                    <span class="font-extrabold tracking-tight text-sm sm:text-base md:text-lg text-white uppercase leading-none">
+                        BIZNES W LICZBACH
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] text-emerald-400 font-semibold tracking-widest uppercase mt-1 hidden sm:block">
+                        Analityka & Controlling MŚP
+                    </span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium">
+                <a href="#zakres" class="text-slate-400 hover:text-emerald-400 transition-colors">Zakres Analiz</a>
+                <a href="#case-study" class="text-slate-400 hover:text-emerald-400 transition-colors">Przykładowe Raporty PDF</a>
+                <a href="kalkulator.html" class="text-slate-400 hover:text-emerald-400 transition-colors">Kalkulator</a>
+                <a href="#jak-dzialam" class="text-slate-400 hover:text-emerald-400 transition-colors">Proces</a>
+                <a href="#oferta" class="text-slate-400 hover:text-emerald-400 transition-colors">Cennik</a>
+                <a href="#o-mnie" class="text-slate-400 hover:text-emerald-400 transition-colors">O mnie</a>
+            </nav>
+
+            <a href="#kontakt-darmowy" class="hidden sm:inline-flex px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 font-semibold text-xs transition">
+                Próbna Analiza 0 zł
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section class="relative py-16 sm:py-24 border-b border-slate-800/60 overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div class="inline-flex items-center px-3 py-1 mb-6 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+                    BIZNES W LICZBACH • Analityka Operacyjna, Wywiad KRS & Controlling
+                </div>
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight max-w-4xl mx-auto">
+                    Księgowość liczy podatki wstecz. My pokazujemy, <span class="text-emerald-400">gdzie zarobisz więcej</span> od jutra.
+                </h1>
+                <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Prześwietlamy liczby Twojej firmy i konkurencji. Wyłapujemy nierentowne grafiki, przepłacone zakupy u dostawców, martwy towar oraz liczymy opłacalność nowych inwestycji i startu nowego biznesu.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="#kontakt-darmowy" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold transition shadow-lg shadow-emerald-500/15">
+                        Zamów próbną analizę 1 miesiąca (0 zł)
+                    </a>
+                    <a href="#case-study" class="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-slate-700 hover:border-emerald-500/50 text-slate-200 font-semibold transition bg-slate-900/60">
+                        Zobacz przykładowe raporty PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA MERYTORYCZNA: ZAKRES ANALIZ (8 OBSZARÓW) -->
+        <section id="zakres" class="py-20 border-b border-slate-800/60 bg-[#0a0d16]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-emerald-400 font-semibold text-xs tracking-wider uppercase">Gdzie szukamy Twoich pieniędzy?</span>
+                    <h2 class="text-3xl font-bold text-white mt-2">Twarda analityka operacyjna zamiast zgadywania</h2>
+                    <p class="text-slate-400 mt-4 text-sm sm:text-base">Łączymy dane z Twoich faktur, wyciągów i stanów magazynowych z publicznymi sprawozdaniami konkurencji.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition">
+                        <div class="w-11 h-11 bg-emerald-500/10 text-emerald-400 text-xl rounded-xl flex items-center justify-center mb-4">👥</div>
+                        <h3 class="text-white font-bold text-base mb-2">Obsada & Grafiki Pracy</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Sprawdzamy rentowność godzinową zmian (np. czy 2 pracowników rano między 6:00 a 10:00 zarabia na swoją stawkę, czy dopłacasz do pustych godzin).
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition">
+                        <div class="w-11 h-11 bg-emerald-500/10 text-emerald-400 text-xl rounded-xl flex items-center justify-center mb-4">🛒</div>
+                        <h3 class="text-white font-bold text-base mb-2">Ceny Dostawców & Zakupy</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Porównujemy faktury zakupowe z ostatnich miesięcy. Wyłapujemy ciche podwyżki u dostawców i przepłacanie za towar lub surowce.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition">
+                        <div class="w-11 h-11 bg-emerald-500/10 text-emerald-400 text-xl rounded-xl flex items-center justify-center mb-4">🏷️</div>
+                        <h3 class="text-white font-bold text-base mb-2">Marże & Cenniki Usług</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Wskazujemy produkty i zlecenia, na których realnie zarabiasz, oraz te, do których po doliczeniu kosztów stałych nieświadomie dokładasz.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition">
+                        <div class="w-11 h-11 bg-emerald-500/10 text-emerald-400 text-xl rounded-xl flex items-center justify-center mb-4">🔍</div>
+                        <h3 class="text-white font-bold text-base mb-2">Prześwietlenie Konkurencji (KRS)</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Ze sprawozdań finansowych rywali odtwarzamy ich prawdziwą marżę netto, zadłużenie, wielkość zespołu, flotę aut oraz minimalną cenę, do jakiej mogą zejść.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition">
+                        <div class="w-11 h-11 bg-emerald-500/10 text-emerald-400 text-xl rounded-xl flex items-center justify-center mb-4">📈</div>
+                        <h3 class="text-white font-bold text-base mb-2">Inwestycje & Start Nowej Firmy</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Liczymy próg rentowności zakupu maszyny/auta w leasing lub startu nowego biznesu: ile trzeba sprzedawać na start i jaki zapas gotówki przygotować.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition">
+                        <div class="w-11 h-11 bg-emerald-500/10 text-emerald-400 text-xl rounded-xl flex items-center justify-center mb-4">📦</div>
+                        <h3 class="text-white font-bold text-base mb-2">Martwy Towar & Magazyn</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Lokalizujemy indeksy zalegające na półkach od miesięcy. Uwalniamy zamrożoną w nich gotówkę na rozwój lub poduszkę finansową.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition">
+                        <div class="w-11 h-11 bg-emerald-500/10 text-emerald-400 text-xl rounded-xl flex items-center justify-center mb-4">⏱️</div>
+                        <h3 class="text-white font-bold text-base mb-2">Koszt Roboczogodziny & Tras</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Liczymy pełny koszt zlecenia z uwzględnieniem paliwa, dojazdów, amortyzacji sprzętu i kosztów stałych biura.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition">
+                        <div class="w-11 h-11 bg-emerald-500/10 text-emerald-400 text-xl rounded-xl flex items-center justify-center mb-4">💵</div>
+                        <h3 class="text-white font-bold text-base mb-2">Cash Flow & Zatory Płatnicze</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Oddzielamy wynik „na papierze” od prawdziwej gotówki na koncie. Pilnujemy terminów płatności od kontrahentów.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA CASE STUDY: DWA INTERAKTYWNE RAPORTY PDF W OKIENKACH -->
+        <section id="case-study" class="py-20 bg-slate-900/40 border-b border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-emerald-400 font-semibold text-xs tracking-wider uppercase">Dowody w Praktyce</span>
+                    <h2 class="text-3xl font-bold text-white mt-2">Zobacz prawdziwe przykłady naszych raportów</h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                        Oba dokumenty możesz przewijać bezpośrednio w okienkach poniżej bez opuszczania strony albo pobrać w formacie PDF.
+                    </p>
+                </div>
+
+                <!-- CASE STUDY #1: RAPORT WYWIADOWCZY KRS (SPÓŁKA XXXX) -->
+                <div id="raport-pdf-1" class="bg-slate-900 border border-emerald-500/40 p-6 sm:p-10 rounded-3xl mb-14 shadow-[0_0_30px_rgba(16,185,129,0.08)]">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="inline-block bg-emerald-500/10 text-emerald-400 font-semibold text-xs tracking-wider uppercase px-3 py-1 rounded-full border border-emerald-500/30 mb-2">
+                                Case Study #1 • Wywiad Konkurencyjny ze sprawozdań KRS
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white">Analiza Konkurenta: Spółka XXXX Sp. z o.o.</h3>
+                            <p class="text-slate-400 text-sm mt-1">
+                                Odtworzenie marży netto, zadłużenia, wielkości zespołu, floty samochodowej oraz minimalnej ceny hurtowej na bazie sprawozdań KRS.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 shrink-0">
+                            <button onclick="openPdfModal('raport_wywiadowczy_spolka_xxxx.pdf', 'Podgląd Raportu: Spółka XXXX Sp. z o.o. (Wywiad KRS)')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-600 transition flex items-center gap-2">
+                                <span>⛶</span> Powiększ na cały ekran
+                            </button>
+                            <a href="raport_wywiadowczy_spolka_xxxx.pdf" download class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold transition flex items-center gap-2">
+                                <span>↓</span> Pobierz PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- KLUCZOWE LICZBY Z RAPORTU #1 -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                        <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Przychód i marża netto</span>
+                            <span class="text-lg font-extrabold text-emerald-400">1,12 mln zł / 5,4%</span>
+                        </div>
+                        <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Gotówka operacyjna vs Zysk</span>
+                            <span class="text-lg font-extrabold text-white">144,4 vs 60,9 tys. zł</span>
+                        </div>
+                        <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Odtworzone zatrudnienie</span>
+                            <span class="text-lg font-extrabold text-emerald-400">3–4 osoby</span>
+                        </div>
+                        <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Odtworzona flota i majątek</span>
+                            <span class="text-lg font-extrabold text-white">2 auta + 7 500 butli</span>
+                        </div>
+                    </div>
+
+                    <!-- WBUDOWANE OKNO PDF #1 -->
+                    <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 shadow-inner">
+                        <div class="bg-slate-800/90 px-4 py-2.5 border-b border-slate-700 flex items-center justify-between text-xs text-slate-300">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                                <span class="ml-2 font-mono text-[11px] text-slate-400">raport_wywiadowczy_spolka_xxxx.pdf</span>
+                            </div>
+                            <span class="text-[11px] text-emerald-400 hidden sm:inline">Przewijaj wewnątrz okna ↕</span>
+                        </div>
+
+                        <div class="w-full h-[560px] bg-slate-950 relative">
+                            <iframe 
+                                src="raport_wywiadowczy_spolka_xxxx.pdf#toolbar=0&navpanes=0&view=FitH" 
+                                class="w-full h-full border-0"
+                                title="Case Study 1 - Raport Wywiadowczy Spółka XXXX">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CASE STUDY #2: GŁĘBOKI AUDYT OPERACYJNO-FINANSOWY (PODMIOT YYYY) -->
+                <div id="raport-pdf-2" class="bg-slate-900 border border-emerald-500/40 p-6 sm:p-10 rounded-3xl shadow-[0_0_30px_rgba(16,185,129,0.08)]">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="inline-block bg-emerald-500/10 text-emerald-400 font-semibold text-xs tracking-wider uppercase px-3 py-1 rounded-full border border-emerald-500/30 mb-2">
+                                Case Study #2 • Głęboki Audyt Operacyjno-Finansowy
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white">Raport z Audytu Wewnętrznego: Podmiot YYYY</h3>
+                            <p class="text-slate-400 text-sm mt-1">
+                                Diagnoza 5 wycieków gotówki (puste godziny 6:00–9:00, dojazdy poniżej progu rentowności, ciche podwyżki u dostawców, martwy towar) i plan naprawczy.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 shrink-0">
+                            <button onclick="openPdfModal('raport_gleboki_audyt_podmiot_yyyy.pdf', 'Podgląd Raportu: Głęboki Audyt Operacyjno-Finansowy Podmiotu YYYY')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-600 transition flex items-center gap-2">
+                                <span>⛶</span> Powiększ na cały ekran
+                            </button>
+                            <a href="raport_gleboki_audyt_podmiot_yyyy.pdf" download class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold transition flex items-center gap-2">
+                                <span>↓</span> Pobierz PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- KLUCZOWE LICZBY Z RAPORTU #2 -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                        <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Odzyskana marża brutto</span>
+                            <span class="text-lg font-extrabold text-emerald-400">+18,0 p.p.</span>
+                        </div>
+                        <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Zlecenia poniżej kosztów</span>
+                            <span class="text-lg font-extrabold text-white">0% (z 15%)</span>
+                        </div>
+                        <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Czas wyceny zlecenia</span>
+                            <span class="text-lg font-extrabold text-emerald-400">15 min (z 3h)</span>
+                        </div>
+                        <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Oszczędność na flocie i trasach</span>
+                            <span class="text-lg font-extrabold text-white">-25% kosztów</span>
+                        </div>
+                    </div>
+
+                    <!-- WBUDOWANE OKNO PDF #2 -->
+                    <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 shadow-inner">
+                        <div class="bg-slate-800/90 px-4 py-2.5 border-b border-slate-700 flex items-center justify-between text-xs text-slate-300">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                                <span class="ml-2 font-mono text-[11px] text-slate-400">raport_gleboki_audyt_podmiot_yyyy.pdf</span>
+                            </div>
+                            <span class="text-[11px] text-emerald-400 hidden sm:inline">Przewijaj wewnątrz okna ↕</span>
+                        </div>
+
+                        <div class="w-full h-[560px] bg-slate-950 relative">
+                            <iframe 
+                                src="raport_gleboki_audyt_podmiot_yyyy.pdf#toolbar=0&navpanes=0&view=FitH" 
+                                class="w-full h-full border-0"
+                                title="Case Study 2 - Głęboki Audyt Podmiot YYYY">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-500 mt-4 text-center">
+                        Wskazówka: Na urządzeniach mobilnych, które blokują osadzone pliki PDF, użyj przycisków „Pobierz PDF” nad okienkami.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEKCJA PROCESU WSPÓŁPRACY -->
+        <section id="jak-dzialam" class="py-20 border-b border-slate-800/60 bg-[#0a0d16]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-emerald-400 font-semibold text-xs tracking-wider uppercase">Proces Współpracy</span>
+                    <h2 class="text-3xl font-bold text-white mt-2">Jak pracujemy krok po kroku</h2>
+                    <p class="text-slate-400 mt-4 text-sm sm:text-base">Pełna poufność (NDA) przy pracy na Twoich dokumentach i zero lania wody.</p>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="relative p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-emerald-500/50 transition">
+                        <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 font-bold text-xl rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">1</div>
+                        <h3 class="text-white font-semibold mb-2">Próbka 1 Miesiąca (0 zł)</h3>
+                        <p class="text-slate-400 text-sm">Podpisujemy NDA i sprawdzamy dane z 1 ostatniego zamkniętego miesiąca (np. zgłaszasz się w grudniu → badamy listopad).</p>
+                    </div>
+                    <div class="relative p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-emerald-500/50 transition">
+                        <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 font-bold text-xl rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">2</div>
+                        <h3 class="text-white font-semibold mb-2">Analiza w Pythonie i Excelu</h3>
+                        <p class="text-slate-400 text-sm">Przetwarzam Twoje wyciągi, KPiR, stany magazynowe lub sprawozdania KRS konkurencji, szukając konkretnych wycieków.</p>
+                    </div>
+                    <div class="relative p-6 rounded-2xl bg-slate-900 border border-emerald-500/50 text-center group transition shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                        <div class="w-12 h-12 bg-emerald-500 text-slate-950 font-bold text-xl rounded-full flex items-center justify-center mx-auto mb-4">3</div>
+                        <h3 class="text-white font-semibold mb-2">Raport PDF i Omówienie</h3>
+                        <p class="text-slate-400 text-sm">Dostajesz przejrzysty raport z wyliczeniami i wykresami oraz 60–90 min rozmowy online, gdzie tłumaczę każdą liczbę.</p>
+                    </div>
+                    <div class="relative p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-emerald-500/50 transition">
+                        <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 font-bold text-xl rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">4</div>
+                        <h3 class="text-white font-semibold mb-2">Wdrożenie lub Abonament</h3>
+                        <p class="text-slate-400 text-sm">Wdrażasz poprawki u siebie albo przechodzimy na stały miesięczny nadzór nad marżą i płynnością.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA MODELE WSPÓŁPRACY (CENNIK) -->
+        <section id="oferta" class="py-20 border-b border-slate-800/60 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-emerald-400 font-semibold text-xs tracking-wider uppercase">Cennik i Modele Współpracy</span>
+                    <h2 class="text-3xl font-bold text-white mt-2">Jasne zasady i konkretne widełki</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Zacznij od bezpłatnej próbki na 1 zamkniętym miesiącu albo wybierz gotowy audyt dopasowany do Twojego celu.
+                    </p>
+                </div>
+
+                <!-- GŁÓWNE 3 KARTY -->
+                <div class="grid md:grid-cols-3 gap-8 items-stretch mb-10">
+                    
+                    <!-- KARTA 1: DARMOWA ANALIZA PRÓBNA (1 MIESIĄC) -->
+                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative hover:border-slate-600 transition">
+                        <div>
+                            <div class="inline-block bg-emerald-500/10 text-emerald-400 font-semibold text-[11px] uppercase tracking-wider py-1 px-3 rounded-full mb-4 border border-emerald-500/30">
+                                Krok 1 • Próba na Twoich Liczbach
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Analiza Próbna (1 Miesiąc)</h3>
+                            <p class="text-slate-400 text-xs mb-6 leading-relaxed">
+                                Prześwietlamy próbkę danych wyłącznie z <strong>1 ostatniego zamkniętego miesiąca</strong> (np. zgłaszasz się 16 grudnia → analizujemy tylko listopad).
+                            </p>
+                            
+                            <div class="mb-6">
+                                <span class="text-3xl font-extrabold text-emerald-400">0 zł</span>
+                                <span class="text-xs text-slate-500 font-normal"> / 1 zamknięty miesiąc</span>
+                            </div>
+
+                            <div class="border-t border-slate-800 pt-6 mb-6">
+                                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Co zawiera próba:</p>
+                                <ul class="space-y-2.5 text-xs text-slate-300">
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Krótka ankieta wstępna + umowa <strong>NDA</strong></span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Analiza próbki danych z <strong>1 pełnego miesiąca wstecz</strong></span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Wskazanie pierwszych odchyleń i wycieków marży</span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Rozmowa omówieniowa (15–20 min) i decyzja co dalej</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/50 text-[11px] text-slate-400 mb-4">
+                                🔒 <strong>Zasada 1 miesiąca:</strong> Bezpłatnie badamy wyłącznie ostatni zamknięty miesiąc kalendarzowy — bez wielomiesięcznych archiwów.
+                            </div>
+                            <a href="#kontakt-darmowy" class="w-full block text-center py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition text-xs border border-slate-600">
+                                Zamów Analizę Próbną (0 zł)
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- KARTA 2: GŁĘBOKI AUDYT (GŁÓWNA OFERTA) -->
+                    <div class="bg-slate-900 border-2 border-emerald-500 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative shadow-[0_0_35px_rgba(16,185,129,0.12)]">
+                        <div>
+                            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider py-1 px-4 rounded-full shadow-md whitespace-nowrap">
+                                Najczęściej Wybierany
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 mt-2">Głęboki Audyt Operacyjno-Finansowy</h3>
+                            <p class="text-slate-400 text-xs mb-6 leading-relaxed">
+                                Kompleksowe prześwietlenie danych z <strong>ostatnich 3–12 miesięcy</strong> (KPiR, wyciągi, faktury zakupowe, grafiki, magazyn).
+                            </p>
+                            
+                            <div class="mb-6">
+                                <span class="text-xs text-slate-400 block uppercase font-medium">Inwestycja jednorazowa:</span>
+                                <span class="text-3xl font-extrabold text-white">od 1 290 zł</span>
+                                <span class="text-xs text-slate-500 font-normal"> (bez VAT)</span>
+                            </div>
+
+                            <div class="border-t border-slate-800 pt-6 mb-6">
+                                <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-3">Co dokładnie otrzymujesz:</p>
+                                <ul class="space-y-2.5 text-xs text-slate-300">
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Wywiad operacyjny z właścicielem (45–60 min)</span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Audyt <strong>grafików (np. 6:00–10:00), cen dostawców i marż</strong></span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Pełny koszt roboczogodziny / zlecenia i dojazdów</span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Detekcja martwego towaru zamrażającego gotówkę</span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span><strong>1 analiza planowanej inwestycji w cenie audytu</strong></span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Raport PDF + prezentacja wniosków online (60–90 min)</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20 text-[11px] text-emerald-300 mb-4 text-center font-medium">
+                                💡 Zwraca się zwykle po korekcie 1 grafiku lub renegocjacji stawek u 1 dostawcy.
+                            </div>
+                            <a href="#kontakt-platny" class="w-full block text-center py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold transition text-xs shadow-lg shadow-emerald-500/20">
+                                Zamów Głęboki Audyt
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- KARTA 3: ZEWNĘTRZNY CONTROLLING (ABONAMENT) -->
+                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative hover:border-slate-600 transition">
+                        <div>
+                            <div class="inline-block bg-slate-800 text-slate-300 font-semibold text-[11px] uppercase tracking-wider py-1 px-3 rounded-full mb-4 border border-slate-700">
+                                Stały Nadzór • M/M
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Zewnętrzny Controlling (Abonament)</h3>
+                            <p class="text-slate-400 text-xs mb-6 leading-relaxed">
+                                Twój analityk „na godziny”. Pilnuję Cash Flow, weryfikuję opłacalność nowych wycen B2B i kontroluję marżę co miesiąc.
+                            </p>
+                            
+                            <div class="mb-6">
+                                <span class="text-xs text-slate-400 block uppercase font-medium">Abonament miesięczny:</span>
+                                <span class="text-3xl font-extrabold text-white">od 790 zł</span>
+                                <span class="text-xs text-slate-500 font-normal"> / mies.</span>
+                            </div>
+
+                            <div class="border-t border-slate-800 pt-6 mb-6">
+                                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Zakres stałej opieki:</p>
+                                <ul class="space-y-2.5 text-xs text-slate-300">
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Comiesięczny Raport Cash Flow i rentowności</span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Bieżąca weryfikacja nowych wycen i umów B2B</span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>Monitoring zatorów płatniczych i rotacji towaru</span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span><strong>2 pełne analizy nowych inwestycji w roku w cenie</strong></span></li>
+                                    <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✔</span> <span>1 spotkanie doradcze w miesiącu</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/50 text-[11px] text-slate-400 mb-4">
+                                📌 Dostępne po przeprowadzeniu Głębokiego Audytu.
+                            </div>
+                            <a href="#kontakt-platny" class="w-full block text-center py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition text-xs border border-slate-600">
+                                Zapytaj o Abonament
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DWA MODUŁY JEDNORAZOWE (KONKURENCJA KRS + INWESTYCJE / NOWA FIRMA) -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 transition">
+                        <div>
+                            <div class="inline-block bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 border border-emerald-500/20">
+                                Moduł Jednorazowy • Wywiad KRS
+                            </div>
+                            <h4 class="text-lg font-bold text-white mb-2">Raport o Konkurencji lub Kontrahencie</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Prześwietlamy wybraną spółkę na bazie sprawozdań z KRS (jak w przykładzie Spółki XXXX powyżej): realna marża netto, długi, szacowana liczba pracowników, flota aut i minimalna cena hurtowa, do jakiej może zejść.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+                            <div>
+                                <span class="text-2xl font-extrabold text-white">od 590 zł</span>
+                                <span class="text-xs text-slate-500 block">za 1 podmiot</span>
+                            </div>
+                            <a href="#kontakt-platny" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 font-semibold text-xs border border-emerald-500/30 transition">
+                                Zamów Raport KRS
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 transition">
+                        <div>
+                            <div class="inline-block bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 border border-emerald-500/20">
+                                Moduł Jednorazowy • Decyzje Rozwojowe
+                            </div>
+                            <h4 class="text-lg font-bold text-white mb-2">Analiza Inwestycji lub Startu Nowej Firmy</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Planujesz leasing auta, zakup maszyny, otwarcie drugiego lokalu lub start nowej firmy? Wyliczamy próg rentowności (ile musisz sprzedawać, żeby wyjść na zero), potrzebną poduszkę gotówkową na rozruch oraz Stress-Test w 3 scenariuszach.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+                            <div>
+                                <span class="text-2xl font-extrabold text-white">od 590 zł</span>
+                                <span class="text-xs text-slate-500 block">jednorazowo</span>
+                            </div>
+                            <a href="#kontakt-platny" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 font-semibold text-xs border border-emerald-500/30 transition">
+                                Zamów Symulację
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEKCJA O MNIE -->
+        <section id="o-mnie" class="py-20 border-b border-slate-800/60 relative overflow-hidden bg-[#070b12]">
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <span class="text-emerald-400 font-semibold text-xs tracking-wider uppercase">Kim jestem?</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-10">Praktyka z biura rachunkowego, własny handel i liczby.</h2>
+                
+                <div class="space-y-6 text-slate-300 text-sm sm:text-base leading-relaxed text-left bg-slate-900/60 p-8 sm:p-12 rounded-3xl border border-slate-800 shadow-xl">
+                    <p>
+                        Cześć! Nazywam się Bartosz Zarębski. Mam 20 lat, studiuję zaocznie Finanse i Rachunkowość, pracuję w biurze rachunkowym (gdzie na co dzień widzę finanse kilkudziesięciu firm od środka), a dodatkowo prowadzę własny handel B2B ze sklepami.
+                    </p>
+                    <p>
+                        Nie udaję wielkiej korporacji doradczej. Znam swoje mocne strony i nie wchodzę w czynności zastrzeżone dla doradców podatkowych. Zajmuję się tym, co w małych firmach najbardziej kuleje: <strong>liczeniem realnej marży, szukaniem wycieków gotówki w kosztach operacyjnych i prześwietlaniem konkurencji</strong>.
+                    </p>
+                    <p>
+                        Łączę znajomość Ksiąg Przychodów i Rozchodów (KPiR) oraz sprawozdań finansowych z automatyzacją w <strong>Pythonie, Power Query i Excelu</strong> — dzięki czemu wnioski, które u innych zajmują tygodnie, dostajesz w kilka dni w formie konkretnego raportu.
+                    </p>
+
+                    <div class="mt-8 pt-8 border-t border-slate-800">
+                        <ul class="grid sm:grid-cols-2 gap-4 text-sm">
+                            <li class="flex items-start">
+                                <span class="text-emerald-500 mr-3 text-lg">✔</span> 
+                                <span><strong>Prosty język</strong> – zero korporacyjnego żargonu, same konkrety.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-emerald-500 mr-3 text-lg">✔</span> 
+                                <span><strong>Praktyka rynkowa</strong> – sam handluję i negocjuję ceny ze sklepami.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-emerald-500 mr-3 text-lg">✔</span> 
+                                <span><strong>Python & Excel</strong> – szybka obróbka tysięcy wierszy z faktur i wyciągów.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-emerald-500 mr-3 text-lg">✔</span> 
+                                <span><strong>Wygodne rozliczenie</strong> – umowa cywilnoprawna lub faktura bez VAT.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULARZ 1: DARMOWA ANALIZA PRÓBNA (1 MIESIĄC) -->
+        <section id="kontakt-darmowy" class="py-16 bg-[#0a0d16] border-b border-slate-800/60">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="text-emerald-400 font-semibold text-xs tracking-wider uppercase mb-2 block">Krok 1 • Bez Opłat</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Zamów Analizę Próbną z 1 Miesiąca (0 zł)</h2>
+                <p class="text-slate-400 text-sm mb-8">Zostaw kontakt. Wyślę umowę NDA i sprawdzimy dane wyłącznie z 1 ostatniego zamkniętego miesiąca, żebyś zobaczył konkretny efekt na własnych liczbach.</p>
+                
+                <form action="https://formspree.io/f/moeeekvz" method="POST" class="space-y-4 text-left bg-slate-900 border border-emerald-500/30 p-6 sm:p-8 rounded-2xl shadow-[0_0_25px_rgba(16,185,129,0.05)]">
+                    <input type="hidden" name="Typ Formularza" value="Analiza Próbna 1 Miesiąc (0 zł)">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Adres E-mail lub Numer Telefonu</label>
+                        <input type="text" name="Kontakt" required placeholder="jan@twojafirma.pl lub 600 000 000" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Branża i główny obszar (np. marża, grafiki, koszty)</label>
+                        <input type="text" name="Branza" required placeholder="np. Sklep wielobranżowy, usługi transportowe, produkcja" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                    <button type="submit" class="group w-full relative overflow-hidden bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold py-4 px-6 rounded-xl transition-all duration-300 text-base shadow-[0_0_25px_rgba(16,185,129,0.3)] hover:shadow-[0_0_35px_rgba(16,185,129,0.5)] active:scale-[0.99] mt-2 flex items-center justify-center gap-2.5 cursor-pointer">
+                        <span>Wyślij Zgłoszenie na Analizę Próbną (0 zł)</span>
+                        <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </button>
+                    <p class="text-[11px] text-slate-400 text-center pt-2 leading-relaxed">
+                        Administratorem danych jest Bartosz Zarębski. Dane przetwarzamy wyłącznie w celu odpowiedzi na zapytanie. Wysyłając zgłoszenie akceptujesz <a href="regulamin.html" class="text-emerald-400 hover:underline">Regulamin</a> oraz <a href="polityka-prywatnosci.html" class="text-emerald-400 hover:underline">Politykę Prywatności</a>.
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- FORMULARZ 2: PŁATNE USŁUGI -->
+        <section id="kontakt-platny" class="py-16 bg-slate-900/40">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="text-slate-400 font-semibold text-xs tracking-wider uppercase mb-2 block">Dedykowane Zlecenia</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Zamów Audyt, Raport o Konkurencji lub Symulację Inwestycji</h2>
+                <p class="text-slate-400 text-sm mb-8">Wybierz interesujący Cię wariant i napisz krótko, czego potrzebujesz.</p>
+                
+                <form action="https://formspree.io/f/moeeekvz" method="POST" class="space-y-4 text-left bg-slate-900 border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl">
+                    <input type="hidden" name="Typ Formularza" value="Zlecenie Płatne">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Adres E-mail lub Numer Telefonu</label>
+                        <input type="text" name="Kontakt" required placeholder="jan@twojafirma.pl lub 600 000 000" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Wybierz wariant współpracy</label>
+                        <select name="Wariant" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-emerald-500 text-sm">
+                            <option value="Głęboki Audyt Operacyjno-Finansowy (od 1 290 zł)">Głęboki Audyt Operacyjno-Finansowy (od 1 290 zł)</option>
+                            <option value="Raport o Konkurencji / Kontrahencie KRS (od 590 zł)">Raport o Konkurencji / Kontrahencie KRS (od 590 zł)</option>
+                            <option value="Analiza Inwestycji / Startu Nowej Firmy (od 590 zł)">Analiza Inwestycji / Startu Nowej Firmy (od 590 zł)</option>
+                            <option value="Zewnętrzny Controlling – Abonament (od 790 zł/mc)">Zewnętrzny Controlling – Abonament (od 790 zł/mc)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Krótki opis (opcjonalnie)</label>
+                        <textarea name="Opis" rows="3" placeholder="np. Chcę sprawdzić konkurenta po NIP/KRS, policzyć opłacalność zakupu auta w leasing albo prześwietlić grafiki w sklepie..." class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="group w-full relative overflow-hidden bg-slate-800/90 hover:bg-gradient-to-r hover:from-emerald-500 hover:to-teal-400 text-emerald-400 hover:text-slate-950 font-extrabold py-4 px-6 rounded-xl border border-emerald-500/50 hover:border-emerald-400 transition-all duration-300 text-base shadow-lg hover:shadow-[0_0_30px_rgba(16,185,129,0.35)] active:scale-[0.99] mt-2 flex items-center justify-center gap-2.5 cursor-pointer">
+                        <span>Wyślij Zapytanie o Wybraną Analizę</span>
+                        <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                        </svg>
+                    </button>
+                    <p class="text-[11px] text-slate-400 text-center pt-2 leading-relaxed">
+                        Administratorem danych jest Bartosz Zarębski. Dane przetwarzamy wyłącznie w celu odpowiedzi na zapytanie. Wysyłając zgłoszenie akceptujesz <a href="regulamin.html" class="text-emerald-400 hover:underline">Regulamin</a> oraz <a href="polityka-prywatnosci.html" class="text-emerald-400 hover:underline">Politykę Prywatności</a>.
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- UNIWERSALNY MODAL PEŁNOEKRANOWY DLA OBU RAPORTÓW PDF -->
+    <div id="pdfModal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex-col">
+        <div class="flex items-center justify-between px-6 py-4 bg-slate-900 border-b border-slate-800">
+            <span id="pdfModalTitle" class="text-sm font-bold text-white">Podgląd Raportu PDF</span>
+            <div class="flex items-center gap-3">
+                <a id="pdfModalDownload" href="#" download class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold transition">
+                    Pobierz PDF
+                </a>
+                <button onclick="closePdfModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-600 transition">
+                    ✕ Zamknij
+                </button>
+            </div>
+        </div>
+        <div class="flex-grow w-full h-full">
+            <iframe id="pdfModalFrame" src="" class="w-full h-full border-0" title="Pełny ekran PDF"></iframe>
+        </div>
+    </div>
+
+    <!-- STOPKA Z LINKAMI DO PODSTRON PRAWNYCH -->
+    <footer class="border-t border-slate-800 bg-[#070b12] py-8 text-center text-slate-500 text-xs space-y-3">
+        <p>© 2026 BIZNES W LICZBACH – Bartosz Zarębski • Analityka Finansowa, Wywiad KRS & Controlling MŚP.</p>
+        <div class="flex flex-wrap justify-center items-center gap-4 text-slate-400">
+            <a href="polityka-prywatnosci.html" class="hover:text-emerald-400 underline transition">Polityka Prywatności i RODO</a>
+            <span>•</span>
+            <a href="regulamin.html" class="hover:text-emerald-400 underline transition">Regulamin Serwisu</a>
+            <span>•</span>
+            <a href="mailto:kontakt@bizneswliczbach.pl" class="hover:text-emerald-400 transition">kontakt@bizneswliczbach.pl</a>
+        </div>
+    </footer>
+
+    <script>
+        function openPdfModal(fileUrl, titleText) {
+            const modal = document.getElementById('pdfModal');
+            const frame = document.getElementById('pdfModalFrame');
+            const title = document.getElementById('pdfModalTitle');
+            const downloadLink = document.getElementById('pdfModalDownload');
+
+            frame.src = fileUrl + '#view=FitH';
+            title.textContent = titleText;
+            downloadLink.href = fileUrl;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closePdfModal() {
+            const modal = document.getElementById('pdfModal');
+            const frame = document.getElementById('pdfModalFrame');
+
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            frame.src = '';
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closePdfModal();
+        });
+    </script>
+</body>
+</html>
